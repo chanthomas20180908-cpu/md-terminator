@@ -1,0 +1,31 @@
+.tool-popover,.tool-find {
+  position:fixed; top:calc(var(--topbar-height) + 8px); right:18px; z-index:44;
+  background:var(--popover-bg); color:var(--text); border:1px solid var(--border);
+  box-shadow:0 14px 42px #0003; backdrop-filter:blur(18px);
+}
+.tool-popover {width:min(316px,calc(100vw - 28px));padding:16px;max-height:calc(100dvh - 68px);overflow:auto;border-radius:14px}
+.tool-popover fieldset {border:0;padding:0;margin:0 0 13px;min-width:0}
+.tool-popover legend {width:100%;padding:0 0 6px;color:var(--muted);font-size:12px;font-weight:600}
+.tool-popover output {float:right;font-variant-numeric:tabular-nums}
+.tool-palettes {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tool-palettes button {padding:5px;font-size:11px;border:1px solid var(--border);border-radius:8px;color:var(--text);background:transparent}
+.tool-palettes button[aria-pressed=true] {border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.palette-sample {display:block;margin-bottom:3px;border-radius:4px;border-left:33px solid;font:600 15px/32px system-ui}
+.tool-segments {display:flex;border-radius:7px;padding:3px;background:var(--surface-sidebar)}
+.tool-segments button {flex:1;background:transparent;color:var(--muted);font-size:12px;padding:5px;border-radius:5px}
+.tool-segments button[aria-pressed=true] {background:var(--surface-card);color:var(--text);box-shadow:0 1px 3px #0002}
+.tool-range,.tool-find,.lightbox-controls {display:flex;align-items:center;gap:5px}
+.tool-range input {flex:1;min-width:0;accent-color:var(--accent)}
+.tool-reset {color:var(--accent);font-size:12px}
+.tool-find {padding:6px 9px;border-radius:10px;max-width:calc(100vw - 24px)}
+.tool-find input {font:inherit;font-size:13px;width:160px;min-width:40px;background:transparent;color:var(--text);border:0}
+.tool-find output {white-space:nowrap;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tool-find button,.lightbox-controls button,.tool-range button {padding:4px 7px;line-height:1.4}
+.tool-find button:disabled,.lightbox-controls button:disabled,.tool-range button:disabled {opacity:.4}
+::highlight(reader-find) {background:#eddca0;color:#252720}
+::highlight(reader-current) {background:#e6a249;color:#201b16}
+.tool-lightbox[open] {position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--text);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.tool-lightbox::backdrop {background:rgba(12,16,14,.81);backdrop-filter:blur(8px)}
+.lightbox-image {display:flex;align-items:safe center;justify-content:safe center;overflow:auto;padding:18px}
+.lightbox-image img {max-width:calc(100vw - 56px);max-height:calc(100dvh - 120px);object-fit:contain;flex:none;cursor:zoom-in}
+.lightbox-controls {justify-self:center;background:var(--surface-card);border-radius:10px;padding:5px;margin:0 0 18px}

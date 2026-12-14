@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+ <defs>
+  <linearGradient id="paper" x2=".3" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#eceae0"/></linearGradient>
+  <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#2e6954"/><stop offset="1" stop-color="#194336"/></linearGradient>
+ </defs>
+ <path fill="#252e2622" d="M293 83H731Q947 83 947 305V735Q947 964 727 964H297Q77 964 77 735V305Q77 83 293 83Z"/>
+ <path fill="url(#paper)" d="M293 68H731Q947 68 947 294V727Q947 947 727 947H297Q77 947 77 727V294Q77 68 293 68Z"/>
+ <path fill="none" stroke="#95a492" stroke-width="4" d="M301 96H723Q919 96 919 299V720Q919 918 722 918H302Q105 918 105 720V299Q105 96 301 96Z"/>
+ <path fill="url(#ink)" d="M260 717V299H371L503 590 627 299H649Q651 376 732 396V717H648V426L534 717H473L345 426V717Z"/>
+ <g transform="translate(748 297)" fill="#b87922"><path id="ray" d="M-15 -81H15L11 -19 68 -54 83 -29 27 2 83 33 68 57 12 23 16 80H-16L-11 23 -68 57 -82 33 -27 2 -82 -29 -68 -54 -11 -19Z"/></g>
+</svg>

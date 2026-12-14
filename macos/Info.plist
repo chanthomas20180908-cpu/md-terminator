@@ -32,6 +32,8 @@
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>MDTerminator</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.md-terminator.reader</string>
 	<key>CFBundleName</key>

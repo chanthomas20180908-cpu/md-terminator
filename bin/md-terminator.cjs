@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-const { readFile, writeFile, mkdtemp, access, unlink, rmdir } = require('node:fs/promises');
+const { readFile, writeFile, mkdtemp } = require('node:fs/promises');
 const { join, resolve, dirname } = require('node:path');
 const { homedir, tmpdir } = require('node:os');
 const { parseArgs } = require('node:util');
@@ -13,34 +13,13 @@ const run = promisify(execFile);
 
 async function openApp(file, markdown) {
   if (process.platform !== 'darwin') throw Error('--app 需要 macOS');
-  const appName = 'MD Terminator.app';
-  const candidates = [resolve(__dirname, '../dist/macos', appName),
-    join(homedir(), 'Applications', appName), join('/Applications', appName)];
-  let app;
-  for (const candidate of candidates) {
-    try {
-      await access(join(candidate, 'Contents/MacOS/MDTerminator'), require('node:fs').constants.X_OK);
-      app = candidate;
-      break;
-    } catch (error) {
-      if (error.code !== 'ENOENT') throw error;
-    }
-  }
-  if (!app) throw Error('找不到 MD Terminator.app，请先运行 npm run build:mac 或将应用安装到 ~/Applications。');
-  if (file) {
-    await run('/usr/bin/open', ['-a', app, resolve(file)]);
-    return;
-  }
-  const dir = await mkdtemp(join(tmpdir(), 'md-terminator-app-'));
-  const handoff = join(dir, 'article.mdterm');
-  try {
-    await writeFile(handoff, JSON.stringify({ text: markdown, base: process.cwd() }), {flag:'wx',mode:0o600});
-    await run('/usr/bin/open', ['-a', app, handoff]);
-  } catch (error) {
-    await unlink(handoff).catch(() => {});
-    await rmdir(dir).catch(() => {});
-    throw error;
-  }
+  const { installedApp, sendToApp } = require('./app-handoff.cjs');
+  const app = await installedApp(homedir());
+  await sendToApp({
+    text: markdown,
+    base: file ? dirname(resolve(file)) : process.cwd(),
+    filename: file ? require('node:path').basename(file) : ''
+  }, marker => run('/usr/bin/open', ['-a', app, marker]));
 }
 
 async function main() {

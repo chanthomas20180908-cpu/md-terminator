@@ -9,13 +9,13 @@ npm run dev
 
 在终端显示的地址打开。`npm run build` 运行类型检查与生产构建。
 
-默认仅展示输入框。粘贴非空文本立即进入阅读；手动输入后按 Cmd/Ctrl+Enter。支持导入 Markdown 文件。顶部“新建”开始空白输入，“历史”恢复本次打开的文章与阅读位置。阅读页不显示源码，左侧提供多级目录，手机通过目录按钮展开。
+启动后进入 Desk，可粘贴、打开或拖入 Markdown。粘贴非空文本立即进入阅读；手动输入后按 Cmd/Ctrl+Enter。支持导入 Markdown 文件。“新建”返回 Desk，侧栏的“历史”用于切换本次打开的文章与阅读位置。阅读页不显示源码，左侧提供多级目录，手机通过目录按钮展开。
 
-历史与草稿仅存在当前标签页内存，刷新、关闭后清空；不使用持久化存储。旧版 md-terminator localStorage 键会被删除。文字不上传，无 AI 调用。远程图片需手动加载；加载会访问图片地址。剪贴板不可用时可手动粘贴。支持 GFM 和代码高亮，原始 HTML 不执行。大文档暂未使用虚拟滚动。
+历史与草稿仅存在当前标签页内存，结束会话后清空。外观与窗口偏好单独保存。旧版 md-terminator localStorage 键会被删除。文字不上传，无 AI 调用。远程图片需手动加载；加载会访问图片地址。剪贴板不可用时可手动粘贴。支持 GFM 和代码高亮，原始 HTML 不执行。大文档暂未使用虚拟滚动。
 
 ## 阅读外观
 
-顶部“外观”支持 10–32px 字号、1.0–3.0 倍正文行距与四个主题，即时生效，仅存本次页面内存。恢复默认回到彩色编辑部 / 14px / 1.85 倍。
+顶部 Aa 面板提供彩色编辑部、深夜编辑部、Solarized、Nord、Mocha 和跟随系统模式，可调整字体、栏宽、字号和行距。⌘F 查找正文，Enter 和 ⇧Enter 切换命中，Esc 关闭。点击已加载的图片可放大查看。
 
 主题使用各项目色板适配本站排版，并非官方阅读器移植：
 - Solarized：https://github.com/altercation/solarized （MIT）
@@ -51,7 +51,7 @@ CLI 自动将 Markdown 引用的本地 PNG、JPEG、WebP、GIF 嵌入阅读页�
 
 ## macOS 本地应用
 
-在 macOS 上安装依赖后运行 `npm run build:mac`，双击 `dist/macos/MD Terminator.app`。可将应用复制到 `~/Applications` 或 `/Applications`。支持 Finder 打开方式、拖入 Markdown、⌘O 与粘贴。历史和阅读位置仅保存在本次会话。
+在 macOS 上安装依赖后运行 `npm run update:mac` 安装或更新应用。日常使用请打开 `~/Applications/MD Terminator.app`。开发验证可用 `npm run build:mac` 生成工作树内的构建产物。支持 Finder 打开方式、拖入 Markdown、⌘O 与粘贴。历史和阅读位置仅保存在本次会话。
 
 其他本地 agent 可将 Markdown 原文通过 stdin 传给本工作树的 `bin/md-terminator.cjs --app`，或将 Markdown 文件路径作为单独参数传入。
 
@@ -60,4 +60,4 @@ CLI 自动将 Markdown 引用的本地 PNG、JPEG、WebP、GIF 嵌入阅读页�
 printf '# 检查结果\n\n全部通过。\n' | ./bin/md-terminator.cjs --app
 ```
 
-CLI 优先打开本工作树构建的应用，其次查找用户和系统 Applications 目录。App 模式成功时退出码为 0、stdout 为空，表示 macOS 已接受打开请求。文件内相对图片以原文件目录解析，标准输入的相对图片以调用目录解析。`-o` 仅用于 HTML 模式。
+CLI 的 `--app` 固定使用 `~/Applications/MD Terminator.app`。App 模式成功时退出码为 0、stdout 为空，表示应用已接收文稿。文件内相对图片以原文件目录解析，标准输入的相对图片以调用目录解析。`-o` 仅用于 HTML 模式。
